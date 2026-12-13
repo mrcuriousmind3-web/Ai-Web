@@ -186,6 +186,7 @@
             font-weight: 700;
             background: linear-gradient(to right, #ffffff, #dcdff2, var(--accent-secondary));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 12px;
             letter-spacing: -1px;
@@ -195,6 +196,7 @@
         html.light-mode h1 {
             background: linear-gradient(to right, #0f172a, #334155, var(--accent-primary));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -276,6 +278,9 @@
         .card-chess:hover { border-color: rgba(148, 163, 184, 0.5); }
         .card-pomodoro:hover { border-color: rgba(248, 113, 113, 0.4); }
         .card-3d-prints:hover { border-color: rgba(255, 139, 40, 0.4); }
+        .card-elpo:hover { border-color: rgba(132, 204, 22, 0.4); }
+        .card-neurophage:hover { border-color: rgba(16, 185, 129, 0.5); }
+        .card-kuroto:hover { border-color: rgba(225, 29, 72, 0.5); }
 
         .card-header {
             display: flex;
@@ -307,6 +312,9 @@
         .card-chess .card-icon { background: linear-gradient(135deg, #e2e8f0, #475569); color: #0f172a; }
         .card-pomodoro .card-icon { background: linear-gradient(135deg, #f87171, #dc2626); color: #fff; }
         .card-3d-prints .card-icon { background: linear-gradient(135deg, #ffaf65, #ff8b28); color: #fff; }
+        .card-elpo .card-icon { background: linear-gradient(135deg, #a3e635, #65a30d); color: #fff; }
+        .card-neurophage .card-icon { background: linear-gradient(135deg, #881337, #450a0a); color: #fff; }
+        .card-kuroto .card-icon { background: linear-gradient(135deg, #e11d48, #4c0519); color: #fff; }
 
         .card:hover .card-icon {
             transform: scale(1.12) rotate(4deg);
@@ -327,6 +335,9 @@
         .badge-gray { background: rgba(71, 85, 105, 0.1); color: #475569; border: 1px solid rgba(71, 85, 105, 0.2); }
         .badge-pink { background: rgba(248, 113, 113, 0.12); color: #dc2626; border: 1px solid rgba(248, 113, 113, 0.25); }
         .badge-orange { background: rgba(255, 139, 40, 0.12); color: #ea580c; border: 1px solid rgba(255, 139, 40, 0.25); }
+        .badge-lime { background: rgba(132, 204, 22, 0.12); color: #65a30d; border: 1px solid rgba(132, 204, 22, 0.25); }
+        .badge-emerald { background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.25); }
+        .badge-crimson { background: rgba(225, 29, 72, 0.12); color: #be123c; border: 1px solid rgba(225, 29, 72, 0.25); }
 
         html:not(.light-mode) .badge-cyan { color: #67e8f9; }
         html:not(.light-mode) .badge-purple { color: #d8b4fe; }
@@ -334,6 +345,9 @@
         html:not(.light-mode) .badge-gray { color: #cbd5e1; }
         html:not(.light-mode) .badge-pink { color: #fca5a5; }
         html:not(.light-mode) .badge-orange { color: #ffaf65; }
+        html:not(.light-mode) .badge-lime { color: #bef264; }
+        html:not(.light-mode) .badge-emerald { color: #6ee7b7; }
+        html:not(.light-mode) .badge-crimson { color: #fda4af; }
 
         .card-title {
             font-size: 1.4rem;
@@ -367,6 +381,9 @@
         .card-chess .card-footer { color: #475569; }
         .card-pomodoro .card-footer { color: #dc2626; }
         .card-3d-prints .card-footer { color: #ea580c; }
+        .card-elpo .card-footer { color: #65a30d; }
+        .card-neurophage .card-footer { color: #059669; }
+        .card-kuroto .card-footer { color: #be123c; }
         
         html:not(.light-mode) .card-tiro2 .card-footer { color: #67e8f9; }
         html:not(.light-mode) .card-tiro .card-footer { color: #d8b4fe; }
@@ -374,6 +391,9 @@
         html:not(.light-mode) .card-chess .card-footer { color: #cbd5e1; }
         html:not(.light-mode) .card-pomodoro .card-footer { color: #fca5a5; }
         html:not(.light-mode) .card-3d-prints .card-footer { color: #ffaf65; }
+        html:not(.light-mode) .card-elpo .card-footer { color: #bef264; }
+        html:not(.light-mode) .card-neurophage .card-footer { color: #6ee7b7; }
+        html:not(.light-mode) .card-kuroto .card-footer { color: #fda4af; }
 
         .card-footer i {
             font-size: 0.8rem;
@@ -409,6 +429,27 @@
         .footer-links a:hover {
             color: var(--text-main);
             transform: translateY(-2px);
+        }
+
+        .footer-yapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-yapper i {
+            color: var(--accent-secondary);
+        }
+
+        .footer-yapper strong {
+            color: var(--text-main);
+            font-weight: 600;
         }
     </style>
 </head>
@@ -493,6 +534,22 @@
                 </div>
             </a>
 
+            <a href="https://neurophage.edgeone.dev" class="card card-neurophage" target="_blank" rel="noopener noreferrer">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <span class="badge badge-emerald">Game</span>
+                    </div>
+                    <h2 class="card-title">Neurophage <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.9rem;opacity:0.6;"></i></h2>
+                    <p class="card-description">Enter the cyber-grid and take control in Neurophage, an immersive game experience.</p>
+                </div>
+                <div class="card-footer">
+                    Play Neurophage <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
             <a href="https://modern-react-pomodor-fomu.bolt.host/" class="card card-pomodoro" target="_blank" rel="noopener noreferrer">
                 <div>
                     <div class="card-header">
@@ -524,46 +581,64 @@
                     Start The Print <i class="fa-solid fa-arrow-right"></i>
                 </div>
             </a>
-            <a href="https://html-9bu6pu.onspace.build/"
-   class="card card-elpo"
-   target="_blank"
-   rel="noopener noreferrer">
 
-    <div>
-        <div class="card-header">
-            <div class="card-icon">
-                <i class="fa-solid fa-cloud"></i>
-            </div>
-            <span class="badge badge-lime">Cloud Storage</span>
-        </div>
+            <a href="https://html-9bu6pu.onspace.build/" class="card card-elpo" target="_blank" rel="noopener noreferrer">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <span class="badge badge-lime">Cloud Storage</span>
+                    </div>
 
-        <h2 class="card-title">
-            Elpo
-            <i class="fa-solid fa-arrow-up-right-from-square"
-               style="font-size:0.9rem;opacity:0.6;"></i>
-        </h2>
+                    <h2 class="card-title">
+                        Elpo
+                        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.9rem;opacity:0.6;"></i>
+                    </h2>
 
-        <p class="card-description">
-            Secure cloud space storage for uploading, organizing, and accessing your files from anywhere.
-        </p>
-    </div>
+                    <p class="card-description">
+                        Secure cloud space storage for uploading, organizing, and accessing your files from anywhere.
+                    </p>
+                </div>
 
-    <div class="card-footer">
-        Open Elpo <i class="fa-solid fa-arrow-right"></i>
-    </div>
-</a>
+                <div class="card-footer">
+                    Open Elpo <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="https://kuroto.vercel.app" class="card card-kuroto" target="_blank" rel="noopener noreferrer">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-torii-gate"></i>
+                        </div>
+                        <span class="badge badge-crimson">Anime &amp; Manga</span>
+                    </div>
+                    <h2 class="card-title">Kuroto <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.9rem;opacity:0.6;"></i></h2>
+                    <p class="card-description">Ad-free HD anime streaming and manga reading portal with a crimson &amp; black interface, zero-config built-in APIs, and a local-first library.</p>
+                </div>
+                <div class="card-footer">
+                    Launch Kuroto <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
         </div>
 
         <footer>
             <div class="footer-links">
-    <a href="https://github.com/mrcuriousmind3-web" title="GitHub" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-github"></i>
-    </a>
+                <a href="https://github.com/mrcuriousmind3-web" title="GitHub" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github"></i>
+                </a>
 
-    <a href="https://discord.com/users/therealmrpickle1" title="Discord" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-discord"></i>
-    </a>
-</div>
+                <a href="https://discord.com/users/therealmrpickle1" title="Discord" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+            </div>
+            <div class="footer-yapper" title="Yapper Account">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>Yapper — yapin: <strong>MrPickle</strong></span>
+            </div>
+        </footer>
+    </div>
 
     <script>
         window.addEventListener('keydown', function(e) {
